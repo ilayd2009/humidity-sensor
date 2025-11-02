@@ -1,0 +1,32 @@
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+int pinM = A0;
+int mst;
+int prcnt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  Serial.begin(9600);
+  pinMode(pinM, INPUT);
+}
+
+void loop() {
+  mst = analogRead(pinM);
+  prcnt = map(mst, 400, 840, 100, 0);  // Adjust calibration values
+
+  Serial.print("Moisture: ");
+  Serial.print(prcnt);
+  Serial.println("%");
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Moisture: ");
+  lcd.print(prcnt);
+  lcd.print("%");
+
+  delay(500);
+}
